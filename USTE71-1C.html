@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vida Saludable</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#2e7d32;
+    color:white;
+    min-height:100vh;
+    transition:background 1.2s ease;
+}
+
+/* ESCALA PARA CELULAR */
+@media (max-width:600px){
+    body{font-size:14px;}
+    .contenedor{padding:20px;}
+    button{font-size:14px;padding:12px 18px;}
+    .contenido{padding:18px;}
+}
+
+.hoja{
+    position:absolute;
+    width:130px;
+    height:65px;
+    background:rgba(255,255,255,0.15);
+    border-radius:0 100px;
+}
+.h1{top:40px;left:30px;transform:rotate(25deg);}
+.h2{top:200px;right:40px;transform:rotate(-20deg);}
+.h3{bottom:120px;left:80px;transform:rotate(45deg);}
+
+.contenedor{text-align:center;padding:40px;}
+
+.botones{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    justify-content:center;
+}
+
+button{
+    padding:15px 25px;
+    font-size:16px;
+    border:none;
+    border-radius:15px;
+    background:#66bb6a;
+    color:#1b5e20;
+    font-weight:bold;
+    cursor:pointer;
+}
+button:hover{background:#81c784;}
+
+.equipo-btn{
+    background:#fbc02d;
+    color:#3e2723;
+    font-size:18px;
+}
+
+.contenido{
+    display:none;
+    max-width:900px;
+    margin:auto;
+    background:rgba(0,0,0,0.3);
+    padding:25px;
+    border-radius:15px;
+    opacity:0;
+    transform:scale(0.9);
+    transition:opacity 1s ease, transform 1s ease;
+}
+
+.contenido.activo{opacity:1;transform:scale(1);}
+
+.regresar{margin-top:20px;background:#aed581;}
+
+input, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:none;
+}
+
+.comentario{
+    background:rgba(255,255,255,0.2);
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.marca-agua{
+    position:fixed;
+    bottom:10px;
+    right:15px;
+    color:rgba(255,255,255,0.6);
+    font-size:14px;
+    font-weight:bold;
+    pointer-events:none;
+}
+
+.equipo{
+    background:linear-gradient(135deg,#b8860b,#ffd700);
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hoja h1"></div>
+<div class="hoja h2"></div>
+<div class="hoja h3"></div>
+
+<div class="contenedor" id="inicio">
+<h1>Vida Saludable</h1>
+<div class="botones">
+<button onclick="mostrar('plato')">🥗 Plato del Bien Comer</button>
+<button onclick="mostrar('jarra')">🥤 Jarra del Buen Beber</button>
+<button onclick="mostrar('dietas')">🍎 Dietas</button>
+<button onclick="mostrar('ejercicio')">🏃 Ejercicio</button>
+<button onclick="mostrar('comentarios')">💬 Preguntas</button>
+<button class="equipo-btn" onclick="mostrarEquipo()">⭐ EQUIPO</button>
+</div>
+</div>
+
+<div class="contenido" id="plato">
+<h2>Plato del Bien Comer</h2>
+<p>
+Es una guía que permite llevar una alimentación correcta, equilibrada y saludable.
+</p>
+
+<h3>Grupos, aportaciones nutrimentales y alimentos</h3>
+<ul>
+<li><b>Verduras y frutas:</b> aportan vitaminas, minerales y fibra. Se encuentran en alimentos como manzana, naranja, zanahoria y espinaca.</li>
+<li><b>Cereales:</b> proporcionan energía al cuerpo. Ejemplos: arroz, tortilla, pan y avena.</li>
+<li><b>Leguminosas y alimentos de origen animal:</b> aportan proteínas, hierro y calcio. Ejemplos: frijol, lenteja, huevo, carne y leche.</li>
+</ul>
+
+<h3>Prevención de enfermedades</h3>
+<p>
+El consumo equilibrado de estos grupos ayuda a prevenir obesidad, diabetes, desnutrición y enfermedades cardiovasculares.
+</p>
+
+<button class="regresar" onclick="volver()">⬅ Regresar</button>
+</div>
+
+<div class="contenido" id="jarra">
+<h2>Jarra del Buen Beber</h2>
+
+<ul>
+<li><b>Agua natural:</b> hidrata el cuerpo y regula la temperatura.</li>
+<li><b>Leche baja en grasa:</b> aporta calcio y proteínas.</li>
+<li><b>Bebidas sin azúcar:</b> evitan el exceso de calorías.</li>
+<li><b>Refrescos:</b> deben evitarse por su alto contenido de azúcar.</li>
+</ul>
+
+<h3>Prevención de enfermedades</h3>
+<p>
+Ayuda a prevenir obesidad, diabetes, caries y enfermedades renales.
+</p>
+
+<button class="regresar" onclick="volver()">⬅ Regresar</button>
+</div>
+
+<div class="contenido" id="dietas">
+<h2>Dietas</h2>
+<p>
+Una dieta saludable es aquella que proporciona los nutrimentos necesarios para el buen funcionamiento del organismo.
+</p>
+
+<h3>Características de una dieta correcta</h3>
+<ul>
+<li><b>Dieta completa:</b> contiene todos los nutrimentos como proteínas, carbohidratos, grasas, vitaminas y minerales.</li>
+<li><b>Dieta variada:</b> incluye diferentes alimentos de cada grupo todos los días.</li>
+<li><b>Dieta equilibrada:</b> mantiene proporciones adecuadas entre los grupos de alimentos.</li>
+<li><b>Dieta suficiente:</b> cubre las necesidades energéticas del cuerpo según la edad y actividad.</li>
+<li><b>Dieta adecuada:</b> se adapta a la cultura, gustos y condiciones de cada persona.</li>
+</ul>
+
+<h3>Dieta incorrecta</h3>
+<ul>
+<li>Consumo excesivo de comida chatarra.</li>
+<li>Saltarse comidas.</li>
+<li>Eliminar grupos de alimentos.</li>
+</ul>
+
+<h3>Recomendaciones de dieta</h3>
+<ul>
+<li>Consumir frutas y verduras diariamente.</li>
+<li>Beber suficiente agua.</li>
+<li>Reducir azúcares y grasas.</li>
+<li>Respetar horarios de comida.</li>
+</ul>
+
+<button class="regresar" onclick="volver()">⬅ Regresar</button>
+</div>
+
+<div class="contenido" id="ejercicio">
+<h2>Ejercicio</h2>
+<p>
+Hacer ejercicio al menos una hora diaria ayuda a mantener una buena salud.
+</p>
+
+<ul>
+<li>Mejora la salud del corazón.</li>
+<li>Fortalece músculos y huesos.</li>
+<li>Reduce el estrés.</li>
+</ul>
+
+<h3>Consecuencias del sedentarismo</h3>
+<ul>
+<li>Aumento de peso.</li>
+<li>Problemas cardiovasculares.</li>
+<li>Cansancio constante.</li>
+</ul>
+
+<h3>Recomendaciones de ejercicio</h3>
+<ul>
+<li>Caminar, correr o andar en bicicleta.</li>
+<li>Realizar ejercicios de fuerza.</li>
+<li>Estirarse antes y después.</li>
+<li>Practicar algún deporte.</li>
+</ul>
+
+<button class="regresar" onclick="volver()">⬅ Regresar</button>
+</div>
+
+<div class="contenido" id="comentarios">
+<h2>Preguntas y Comentarios</h2>
+<input id="nombre" placeholder="Nombre">
+<textarea id="mensaje" placeholder="Pregunta o comentario"></textarea>
+<button onclick="comentar()">Enviar</button>
+<div id="lista"></div>
+<button class="regresar" onclick="volver()">⬅ Regresar</button>
+</div>
+
+<div class="contenido equipo" id="equipo">
+<h2>⭐ EQUIPO</h2>
+<ol>
+<li>Kevin Alexis</li>
+<li>Sebastián Daniel</li>
+<li>Diego Jared</li>
+<li>William Luna</li>
+<li>Cesar Leonardo</li>
+<li>Luis Alberto</li>
+</ol>
+<button class="regresar" onclick="volver()">⬅ Regresar</button>
+</div>
+
+<div class="marca-agua">ESTI 71 1° "C"</div>
+
+<script>
+function mostrar(id){
+    document.body.style.background="#2e7d32";
+    document.getElementById("inicio").style.display="none";
+    document.querySelectorAll(".contenido").forEach(c=>{
+        c.style.display="none";
+        c.classList.remove("activo");
+    });
+    let sec=document.getElementById(id);
+    sec.style.display="block";
+    setTimeout(()=>sec.classList.add("activo"),50);
+}
+
+function mostrarEquipo(){
+    document.body.style.background="#b8860b";
+    mostrar("equipo");
+}
+
+function volver(){
+    document.body.style.background="#2e7d32";
+    document.querySelectorAll(".contenido").forEach(c=>c.style.display="none");
+    document.getElementById("inicio").style.display="block";
+}
+
+function comentar(){
+    let n=document.getElementById("nombre").value;
+    let m=document.getElementById("mensaje").value;
+    let lista=document.getElementById("lista");
+
+    if(!n||!m){
+        alert("Completa los campos");
+        return;
+    }
+
+    lista.innerHTML+=`<div class="comentario"><b>${n}</b>: ${m}</div>`;
+    document.getElementById("mensaje").value="";
+}
+</script>
+
+</body>
+</html>
